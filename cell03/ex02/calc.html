@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>It's over 9000</title>
+    <style>
+      body {
+        background-color: pink;
+      }
+    </style>
+  </head>
+  <body>
+    <input type="text" id="left" />
+
+    <select id="operator">
+      <option value="+">+</option>
+      <option value="-">-</option>
+      <option value="*">*</option>
+      <option value="/">/</option>
+      <option value="%">%</option>
+    </select>
+
+    <input type="text" id="right" />
+
+    <input type="submit" value="Try me!" id="btn" />
+
+    <script>
+      const btn = document.getElementById("btn");
+
+      btn.addEventListener("click", function () {
+        const left = document.getElementById("left").value;
+        const right = document.getElementById("right").value;
+        const operator = document.getElementById("operator").value;
+
+        // Converter para número inteiro
+        const a = parseInt(left, 10);
+        const b = parseInt(right, 10);
+
+        // Verificar se são inteiros positivos (>= 0)
+        if (
+          isNaN(a) ||
+          isNaN(b) ||
+          a < 0 ||
+          b < 0 ||
+          !Number.isInteger(a) ||
+          !Number.isInteger(b)
+        ) {
+          alert("Error :(");
+          return;
+        }
+
+        // Divisão ou módulo por zero
+        // Número positivo / 0 → Infinity (infinito positivo) 
+        // Número negativo / 0 → -Infinity (infinito negativo)
+        // 0 / 0 → NaN (Not a Number, resultado indefinido)
+        if ((operator === "/" || operator === "%") && b === 0) {
+          alert("It’s over 9000!");
+          console.log("It’s over 9000!");
+          return;
+        }
+
+        let result;
+
+        if (operator === "+") result = a + b;
+        else if (operator === "-") result = a - b;
+        else if (operator === "*") result = a * b;
+        else if (operator === "/") result = a / b;
+        else if (operator === "%") result = a % b;
+
+        alert(result);
+        console.log(result);
+      });
+
+      // Alert a cada 30 segundos
+      setInterval(function () {
+        alert("Please, use me...");
+      }, 30000);
+    </script>
+  </body>
+</html>

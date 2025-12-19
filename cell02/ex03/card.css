@@ -1,0 +1,100 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== CARD ===== */
+.card {
+    width: 300px;
+    margin: 20px auto 60px auto;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    /*overflow: hidden; /* importante -> o que faz a imagem ficar contida */
+}
+
+/* ===== TITLE ===== */
+div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+.h2 {
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* ===== TABLE ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.center {
+    text-align: center;
+}
+
+/* ===== PROFILE IMAGE ===== */
+.profile-img img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* ===== LOGIN ===== */
+.login h1 {
+    font-size: 2rem;
+    margin-top: 10px;
+}
+
+/* ===== INFO TEXT ===== */
+.level p {
+    font-size: 1rem;
+    color: gray;
+    margin-top: 1rem;
+}
+
+/* ===== SCHOOL TEXT ===== */
+.school p {
+    font-size: 1rem;
+    color: black;
+    margin-top: 1rem;
+}
+
+/* ===== SOCIAL ICONS ===== */
+tr:nth-child(5) {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 1rem 0;
+}
+
+tr:nth-child(5) img {
+    width: 18px;
+    height: 18px;
+}
+
+/* ===== CONTACT BUTTON ===== */
+tr:last-child button {
+    background-color: black;
+    color: white;
+    padding: 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+
+    border: none;        /* remove a borda padrão do button */
+    width: 100%;         /* faz ocupar toda a largura da td */
+    display: block;      /* garante que o width funcione */
+    text-align: center;  
+    font-family: inherit;/* mantém a mesma fonte da página */
+}

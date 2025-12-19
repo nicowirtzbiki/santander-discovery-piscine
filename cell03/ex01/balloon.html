@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Balloon</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-image: url(https://images.unsplash.com/photo-1575252663512-b25714ec27f9?q=80&w=2074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+      }
+
+      #balloon {
+        width: 200px;
+        height: 200px;
+        background-color: red;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="balloon"></div>
+
+    <script>
+      const balloon = document.getElementById("balloon");
+      const colors = ["red", "green", "blue"];
+      let size = 200;
+      let colorIndex = 0;
+
+      balloon.addEventListener("click", () => {
+        size += 10;
+
+        if (size > 420) {
+          size = 200;
+          colorIndex = 0;
+        } else {
+          colorIndex = (colorIndex + 1) % colors.length; //loop pelas cores
+        }
+
+        updateBalloon();
+      });
+
+      balloon.addEventListener("mouseleave", () => {
+        size -= 5;
+        if (size < 200) size = 200;
+        else colorIndex = (colorIndex - 1 + colors.length) % colors.length;
+
+        updateBalloon();
+      });
+
+      function updateBalloon() {
+        balloon.style.width = size + "px";
+        balloon.style.height = size + "px";
+        balloon.style.backgroundColor = colors[colorIndex];
+      }
+    </script>
+  </body>
+</html>

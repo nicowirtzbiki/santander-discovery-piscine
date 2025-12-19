@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To do or not to do</title>
+    <style>
+        button {
+            padding: 10px 20px;
+            margin: 10px 20px;;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: rgb(216, 108, 45);
+            border-radius: .5rem;
+            border: 1px solid black;
+        }
+
+        #ft_list {
+            padding: 10px 20px;
+            color: rgb(160, 79, 3)
+        }
+
+        #ft_list > *:hover {
+            color:rgb(30, 105, 175);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="new">New</button>
+
+    <div id="ft_list"></div>
+
+    <script src="todo.js"></script>
+</body>
+</html>
